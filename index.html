@@ -3,112 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aita Advocacia | Direito Trabalhista em Todo o Brasil</title>
-  <meta name="description" content="Advocacia especializada em Direito Trabalhista. Receba os seus direitos sem burocracia. Atendimento online em todo o Brasil e escritório físico em Porto Alegre." />
+  <title>Aita Advocacia | Direito Trabalhista · 14 Anos de Experiência</title>
+  <meta name="description" content="Advocacia especializada em Direito Trabalhista com 14 anos de experiência. Receba os seus direitos sem burocracia. Atendimento 100% online em todo o Brasil e escritório físico em Porto Alegre." />
 
-  <!-- Google Fonts: Playfair Display (Títulos) & Inter (Corpo) -->
+  <!-- Google Fonts: Cormorant Garamond (Editorial) & Plus Jakarta Sans (Interface/Corpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Configuração de Design Tokens Dark & Gold -->
+  <!-- Design Tokens: Azul Claro Acolhedor + Contraste Safira & Royal -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            obsidian: {
-              950: '#050505',
-              900: '#080808',
-              850: '#0D0D0D',
-              800: '#121212',
-              700: '#1A1A1A',
+            porcelain: '#F6FAFF',
+            mist: '#EAF2FD',
+            ice: '#DBEAFE',
+            silk: '#FFFFFF',
+            hairline: '#D5E4F7',
+            sapphire: {
+              900: '#0B2545',
+              800: '#133C6B',
+              700: '#143A66',
             },
-            gold: {
-              300: '#F1D98A',
-              400: '#E2C368',
-              500: '#D4AF37',
-              600: '#C8A951',
-              700: '#9A7B2C',
+            royal: {
+              600: '#1D63DC',
+              500: '#0284C7',
+              400: '#38BDF8',
             },
-            whatsapp: {
-              500: '#22C55E',
+            ink: {
+              900: '#0B2545',
+              600: '#425A75',
+              400: '#768EA8',
+            },
+            wa: {
               600: '#16A34A',
               700: '#15803D',
             }
           },
           boxShadow: {
-            'gold-glow': '0 0 45px -12px rgba(212, 175, 55, 0.24)',
-            'whatsapp-glow': '0 12px 32px -6px rgba(34, 197, 94, 0.36)',
+            'ethereal': '0 20px 50px -20px rgba(11, 37, 69, 0.09), 0 4px 18px -6px rgba(29, 99, 220, 0.06)',
+            'ethereal-hover': '0 28px 65px -20px rgba(11, 37, 69, 0.15), 0 8px 28px -8px rgba(29, 99, 220, 0.16)',
+            'sapphire-glow': '0 28px 70px -18px rgba(11, 37, 69, 0.42), 0 0 0 1px rgba(56, 189, 248, 0.18)',
+            'pill-nav': '0 12px 36px -12px rgba(11, 37, 69, 0.12)',
+            'wa-soft': '0 14px 32px -8px rgba(22, 163, 74, 0.42)',
           }
         }
       }
     };
   </script>
 
-  <!-- Estilos complementares para tipografia metálica, glassmorphism e animações -->
+  <!-- CSS Customizado: Fluidez Orgânica, Orbes, Sheen, Destaques e Acordeão -->
   <style>
-    body {
-      background-color: #080808;
-      color: #F5F5F5;
-      overflow-x: hidden;
+    :root {
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Gradiente metálico dourado */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #F5E09D 0%, #D4AF37 48%, #B89128 100%);
+    body {
+      background-color: #F6FAFF;
+      color: #0B2545;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de progresso de leitura em gradiente azul royal */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #1D63DC 0%, #0284C7 60%, #38BDF8 100%);
+      z-index: 70;
+      transition: width 0.12s linear;
+    }
+
+    /* Orbes de luz azul flutuando suavemente no fundo da Hero */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(105px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(29, 99, 220, 0.16) 0%, rgba(219, 234, 254, 0) 70%);
+      animation: floatOrbOne 20s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 12%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.16) 0%, rgba(234, 242, 253, 0) 72%);
+      animation: floatOrbTwo 17s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6%, 8%, 0) scale(1.08); }
+    }
+
+    @keyframes floatOrbTwo {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-6%, 6%, 0) scale(1.07); }
+    }
+
+    /* Texto em gradiente Azul Royal vibrante */
+    .text-royal-gradient {
+      background: linear-gradient(110deg, #1D63DC 0%, #0284C7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* Glassmorphism escuro */
-    .glass-dark {
-      background: rgba(13, 13, 13, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    /* Marca-texto suave azul-celeste para frases assertivas */
+    .highlight-mark {
+      background-color: #DBEAFE;
+      color: #0B2545;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.45rem;
+      font-weight: 600;
     }
 
-    /* Divisória horizontal dourada sutil */
-    .gold-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 50%, transparent 100%);
+    /* Cápsula de Menu com Glassmorphism */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(213, 228, 247, 0.92);
+      transition: all 0.45s var(--ease-fluid);
     }
 
-    /* Grade editorial sutil no Hero */
-    .hero-grid {
-      background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 45%, #000 40%, transparent 100%);
+    .glass-pill.is-scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 14px 40px -14px rgba(11, 37, 69, 0.14);
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
     }
 
-    /* Animação suave de revelação ao rolar */
+    /* Botão WhatsApp Esmeralda com brilho deslizante (sheen) */
+    .btn-wa {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      color: #FFFFFF;
+      transition: transform 0.45s var(--ease-fluid), box-shadow 0.45s var(--ease-fluid), filter 0.35s ease;
+    }
+
+    .btn-wa::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 68%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      transition: left 0.72s var(--ease-fluid);
+      pointer-events: none;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px -10px rgba(22, 163, 74, 0.52);
+      filter: brightness(1.04);
+    }
+
+    .btn-wa:hover::before {
+      left: 150%;
+    }
+
+    /* Cards orgânicos com elevação suave */
+    .card-fluid {
+      transition: transform 0.5s var(--ease-fluid), box-shadow 0.5s var(--ease-fluid), border-color 0.4s ease;
+    }
+
+    .card-fluid:hover {
+      transform: translateY(-5px);
+      border-color: rgba(29, 99, 220, 0.42);
+      box-shadow: 0 28px 65px -20px rgba(11, 37, 69, 0.14), 0 8px 28px -8px rgba(29, 99, 220, 0.14);
+    }
+
+    /* Moldura em arco (Arch Frame) em gradiente Azul Safira Profundo */
+    .arch-sapphire {
+      border-radius: 9999px 9999px 24px 24px;
+      background: linear-gradient(155deg, #0B2545 0%, #133C6B 55%, #1D63DC 100%);
+      transition: transform 0.65s var(--ease-fluid);
+    }
+
+    .group:hover .arch-sapphire {
+      transform: scale(1.025);
+    }
+
+    /* Animação de entrada ao rolar: subida leve + fade + blur(6px -> 0) */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: blur(6px);
+      transition:
+        opacity 0.85s var(--ease-fluid),
+        transform 0.85s var(--ease-fluid),
+        filter 0.85s var(--ease-fluid);
+      will-change: opacity, transform, filter;
     }
 
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
+      filter: blur(0);
     }
 
-    /* Acordeão FAQ */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Acordeão FAQ fluido via CSS Grid */
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s ease;
+      transition: grid-template-rows 0.45s var(--ease-fluid);
     }
 
     .faq-item[data-open="true"] .faq-content {
@@ -119,423 +253,578 @@
       overflow: hidden;
     }
 
-    /* Pulso discreto no botão flutuante */
-    @keyframes subtlePulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
-      50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+    .faq-plus {
+      transition: transform 0.42s var(--ease-fluid), background-color 0.3s ease, color 0.3s ease;
     }
 
-    .whatsapp-float-pulse {
-      animation: subtlePulse 2.8s infinite;
+    .faq-item[data-open="true"] .faq-plus {
+      transform: rotate(45deg);
+      background-color: #1D63DC;
+      color: #FFFFFF;
+      border-color: #1D63DC;
+    }
+
+    /* Pulso suave no botão flutuante do WhatsApp */
+    @keyframes waPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+      70%  { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    .wa-pulse {
+      animation: waPulse 2.6s infinite;
+    }
+
+    /* Drawer Mobile */
+    #mobile-drawer {
+      transition: opacity 0.35s var(--ease-fluid), visibility 0.35s var(--ease-fluid);
+    }
+
+    #mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #mobile-drawer-panel {
+      transition: transform 0.45s var(--ease-fluid);
+    }
+
+    #mobile-drawer.is-open #mobile-drawer-panel {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .wa-pulse { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold-500/30 selection:text-gold-300">
+<body class="font-sans text-ink-900 selection:bg-ice selection:text-sapphire-900">
+
+  <!-- Barra de progresso de leitura no topo -->
+  <div id="reading-progress" aria-hidden="true"></div>
 
   <!-- ===================================================================== -->
-  <!-- MENU SUPERIOR FIXO (GLASSMORPHISM ESCURO)                             -->
+  <!-- MENU FIXO EM CÁPSULA (GLASSMORPHISM)                                  -->
   <!-- ===================================================================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
+    <div id="nav-pill" class="glass-pill pointer-events-auto max-w-6xl mx-auto rounded-full px-5 sm:px-7 py-3 flex items-center justify-between shadow-pill-nav">
 
-        <!-- Logo Aita Advocacia -->
-        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl border border-gold-500/50 bg-gradient-to-br from-gold-500/15 to-obsidian-900 flex items-center justify-center shadow-gold-glow group-hover:border-gold-400 transition-colors">
-            <span class="font-serif text-lg font-semibold tracking-tight text-gold-gradient">AA</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-serif text-lg font-semibold tracking-wide text-[#F5F5F5] leading-none">Aita Advocacia</span>
-            <span class="text-[10px] uppercase tracking-[0.22em] text-gold-500/90 mt-1">Direito Trabalhista</span>
-          </div>
-        </a>
-
-        <!-- Navegação Desktop -->
-        <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
-          <a href="#quem-somos" class="text-sm text-[#A1A1AA] hover:text-gold-400 transition-colors">Quem Somos</a>
-          <a href="#areas-atuacao" class="text-sm text-[#A1A1AA] hover:text-gold-400 transition-colors">Áreas de Atuação</a>
-          <a href="#como-ajudamos" class="text-sm text-[#A1A1AA] hover:text-gold-400 transition-colors">Como Ajudamos</a>
-          <a href="#atendimento" class="text-sm text-[#A1A1AA] hover:text-gold-400 transition-colors">Atendimento</a>
-          <a href="#duvidas" class="text-sm text-[#A1A1AA] hover:text-gold-400 transition-colors">Dúvidas</a>
-        </nav>
-
-        <!-- Botão CTA Desktop -->
-        <div class="hidden lg:flex items-center">
-          <a
-            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20atendimento."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-whatsapp-700 hover:to-whatsapp-600 text-white text-sm font-semibold shadow-whatsapp-glow hover:scale-[1.02] transition-all duration-200"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-            </svg>
-            <span>Nos chame no WhatsApp</span>
-          </a>
+      <!-- Logo Tipográfica com Detalhe Azul Royal -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-9 h-9 rounded-full bg-sapphire-900 text-white flex items-center justify-center font-serif italic text-lg font-bold shadow-sm group-hover:bg-royal-600 transition-colors duration-300">
+          A
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-xl sm:text-[1.4rem] font-bold tracking-tight text-sapphire-900">
+            Aita <span class="text-royal-600">Advocacia</span>
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-600 mt-0.5">
+            Direito Trabalhista
+          </span>
         </div>
+      </a>
 
-        <!-- Botão Menu Mobile -->
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="lg:hidden p-2.5 rounded-xl border border-gold-500/30 text-[#F5F5F5] hover:border-gold-400 focus:outline-none"
-          aria-label="Abrir menu"
-          aria-expanded="false"
+      <!-- Links Desktop -->
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+        <a href="#quem-somos" class="text-[13px] font-medium text-ink-600 hover:text-royal-600 transition-colors">Quem Somos</a>
+        <a href="#areas" class="text-[13px] font-medium text-ink-600 hover:text-royal-600 transition-colors">Áreas de Atuação</a>
+        <a href="#como-ajudamos" class="text-[13px] font-medium text-ink-600 hover:text-royal-600 transition-colors">Como Ajudamos</a>
+        <a href="#atendimento" class="text-[13px] font-medium text-ink-600 hover:text-royal-600 transition-colors">Atendimento</a>
+        <a href="#faq" class="text-[13px] font-medium text-ink-600 hover:text-royal-600 transition-colors">Dúvidas</a>
+      </nav>
+
+      <!-- Botão CTA Desktop -->
+      <div class="hidden lg:flex items-center">
+        <a
+          href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Aita%20Advocacia%20e%20gostaria%20de%20atendimento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[13px] font-semibold shadow-wa-soft"
         >
-          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
           </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <span>Nos chame no WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden w-10 h-10 rounded-full bg-mist border border-hairline flex items-center justify-center text-sapphire-900 hover:border-royal-600 transition-colors focus:outline-none"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawer Mobile -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] opacity-0 invisible bg-sapphire-900/35 backdrop-blur-md flex items-start justify-center p-4 pt-20 lg:hidden">
+    <div id="mobile-drawer-panel" class="w-full max-w-md rounded-[28px] bg-silk border border-hairline shadow-ethereal-hover p-7 -translate-y-4">
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <span class="font-serif text-2xl font-bold text-sapphire-900">Aita <span class="text-royal-600">Advocacia</span></span>
+        <button
+          id="mobile-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-mist border border-hairline flex items-center justify-center text-ink-600 hover:text-sapphire-900 transition-colors"
+          aria-label="Fechar menu"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-    </div>
 
-    <!-- Menu Mobile Expandido -->
-    <div id="mobile-menu" class="lg:hidden hidden glass-dark border-t border-gold-500/15">
-      <div class="px-6 py-6 space-y-4">
-        <a href="#quem-somos" class="mobile-link block py-2 text-base text-[#F5F5F5] hover:text-gold-400 transition-colors">Quem Somos</a>
-        <a href="#areas-atuacao" class="mobile-link block py-2 text-base text-[#F5F5F5] hover:text-gold-400 transition-colors">Áreas de Atuação</a>
-        <a href="#como-ajudamos" class="mobile-link block py-2 text-base text-[#F5F5F5] hover:text-gold-400 transition-colors">Como Ajudamos</a>
-        <a href="#atendimento" class="mobile-link block py-2 text-base text-[#F5F5F5] hover:text-gold-400 transition-colors">Atendimento</a>
-        <a href="#duvidas" class="mobile-link block py-2 text-base text-[#F5F5F5] hover:text-gold-400 transition-colors">Dúvidas</a>
-        <div class="pt-3 border-t border-white/10">
-          <a
-            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20atendimento."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 text-white font-semibold shadow-whatsapp-glow"
-          >
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
-            </svg>
-            <span>Nos chame no WhatsApp</span>
-          </a>
-        </div>
+      <nav class="py-5 space-y-1.5">
+        <a href="#quem-somos" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-sapphire-900 hover:bg-mist hover:text-royal-600 transition-colors">Quem Somos</a>
+        <a href="#areas" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-sapphire-900 hover:bg-mist hover:text-royal-600 transition-colors">Áreas de Atuação</a>
+        <a href="#como-ajudamos" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-sapphire-900 hover:bg-mist hover:text-royal-600 transition-colors">Como Ajudamos</a>
+        <a href="#atendimento" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-sapphire-900 hover:bg-mist hover:text-royal-600 transition-colors">Atendimento</a>
+        <a href="#faq" class="mobile-link block px-4 py-3 rounded-2xl text-base font-medium text-sapphire-900 hover:bg-mist hover:text-royal-600 transition-colors">Dúvidas</a>
+      </nav>
+
+      <div class="pt-4 border-t border-hairline">
+        <a
+          href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Aita%20Advocacia%20e%20gostaria%20de%20atendimento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold shadow-wa-soft"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
+          </svg>
+          <span>Nos chame no WhatsApp</span>
+        </a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main>
     <!-- ===================================================================== -->
-    <!-- 1ª DOBRA — HERO (DIRETA, ASSERTIVA E SEM FOTOS)                       -->
+    <!-- 1ª DOBRA — HERO (100% TIPOGRÁFICA, SEM FOTOS, DESTAQUES ASSERTIVOS)   -->
     <!-- ===================================================================== -->
-    <section id="inicio" class="relative min-h-[88vh] flex items-center justify-center pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-      <!-- Fundo editorial minimalista com grade e brilho radial dourado -->
-      <div class="pointer-events-none absolute inset-0 hero-grid"></div>
-      <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[460px] rounded-full bg-gold-500/12 blur-[140px]"></div>
-      <div class="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[360px] h-[180px] rounded-full bg-gold-400/10 blur-[90px]"></div>
+    <section id="inicio" class="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <!-- Orbes de luz azul flutuantes -->
+      <div class="ambient-orb orb-1" aria-hidden="true"></div>
+      <div class="ambient-orb orb-2" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <!-- Tag superior dourada -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold-500/35 bg-gold-500/10 mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-          <span class="text-xs font-medium tracking-[0.2em] uppercase text-gold-300">
-            Atendemos em todo o Brasil · Desde 2012
+      <div class="relative z-10 max-w-5xl mx-auto text-center">
+
+        <!-- Badge Superior em Destaque Azul -->
+        <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ice/90 border border-royal-600/20 shadow-sm mb-8">
+          <span class="w-2 h-2 rounded-full bg-royal-600"></span>
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-sapphire-900">
+            Atendemos em todo o Brasil · 14 anos de experiência
           </span>
         </div>
 
-        <!-- Headline H1 de alto impacto tipográfico -->
-        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.5rem] font-semibold leading-[1.08] tracking-tight text-[#F5F5F5]">
-          Receba os seus direitos <span class="text-gold-gradient italic">sem burocracia.</span>
+        <!-- Headline H1 com Destaque Royal + Sublinhado Orgânico em SVG -->
+        <h1 class="reveal delay-100 font-serif text-5xl sm:text-6xl lg:text-[5.25rem] font-bold leading-[1.04] tracking-tight text-sapphire-900">
+          Receba os seus direitos
+          <span class="relative inline-block italic text-royal-gradient px-1">
+            sem burocracia.
+            <!-- Sublinhado orgânico em SVG -->
+            <svg class="absolute -bottom-2 left-0 w-full h-3.5 text-royal-500/80" viewBox="0 0 320 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 10.5C72 3.5 215 1.5 317 9.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </span>
         </h1>
 
-        <!-- Linha dourada ornamental -->
-        <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto my-8"></div>
-
-        <!-- Subtítulo direto -->
-        <p class="text-base sm:text-xl text-[#A1A1AA] leading-relaxed max-w-2xl mx-auto">
-          Advocacia especializada em Direito Trabalhista. Descomplicamos o que é seu por direito, com atendimento direto, ágil e transparente.
+        <!-- Subtítulo com Negritos Assertivos -->
+        <p class="reveal delay-200 mt-9 text-base sm:text-lg lg:text-[1.22rem] font-normal text-ink-600 leading-[1.75] max-w-3xl mx-auto">
+          Advocacia especializada em <strong class="font-semibold text-sapphire-900">Direito Trabalhista</strong>. Descomplicamos o que é seu por direito, com <span class="highlight-mark">atendimento direto, 100% sigiloso e transparente</span> do início ao fim.
         </p>
 
-        <!-- Botão principal WhatsApp -->
-        <div class="mt-10 flex justify-center">
+        <!-- CTAs Principais -->
+        <div class="reveal delay-300 mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
           <a
-            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20um%20caso%20trabalhista."
+            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20meus%20direitos%20trabalhistas."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-3 px-10 py-4 sm:py-5 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-whatsapp-700 hover:to-whatsapp-600 text-white font-semibold text-base sm:text-lg shadow-whatsapp-glow hover:scale-[1.03] transition-all duration-200"
+            class="btn-wa w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full text-base font-semibold shadow-wa-soft"
           >
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
             </svg>
             <span>Nos chame no WhatsApp</span>
           </a>
+
+          <a
+            href="#areas"
+            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-sapphire-900 hover:text-royal-600 hover:bg-mist transition-colors"
+          >
+            <span>Ver como podemos ajudar</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
-        <!-- Faixa discreta de credibilidade -->
-        <div class="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-xs sm:text-sm text-[#A1A1AA]">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="text-[#F5F5F5]/90">Atendimento em todo o Brasil</span>
-          </div>
+        <!-- Barra de Credibilidade em Contraste Azul Safira Profundo (4 Mini-Cards) -->
+        <div class="reveal delay-400 mt-16 rounded-[28px] bg-gradient-to-br from-sapphire-900 via-sapphire-800 to-sapphire-900 p-6 sm:p-8 shadow-sapphire-glow text-left">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
 
-          <span class="hidden sm:inline text-gold-500/40">•</span>
-
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-            </svg>
-            <span class="text-[#F5F5F5]/90">Mais de 14 anos de experiência</span>
-          </div>
-
-          <span class="hidden sm:inline text-gold-500/40">•</span>
-
-          <div class="flex items-center gap-2">
-            <div class="flex items-center text-gold-400" aria-hidden="true">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <!-- Item 1 -->
+            <div class="flex items-start gap-3.5 pt-1 sm:pt-0 lg:px-2">
+              <div class="w-10 h-10 rounded-xl bg-royal-600/25 border border-royal-400/30 text-royal-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">14 anos de experiência</p>
+                <p class="mt-0.5 text-xs text-blue-100/75 leading-relaxed">Atuação consolidada desde a fundação</p>
+              </div>
             </div>
-            <span class="text-[#F5F5F5]/90">Avaliações 5 estrelas no Google</span>
+
+            <!-- Item 2 -->
+            <div class="flex items-start gap-3.5 pt-5 sm:pt-0 lg:pl-6">
+              <div class="w-10 h-10 rounded-xl bg-royal-600/25 border border-royal-400/30 text-royal-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">100% Online ou Presencial</p>
+                <p class="mt-0.5 text-xs text-blue-100/75 leading-relaxed">Atendimento para todo o Brasil</p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="flex items-start gap-3.5 pt-5 sm:pt-0 lg:pl-6">
+              <div class="w-10 h-10 rounded-xl bg-royal-600/25 border border-royal-400/30 text-royal-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Sigilo Absoluto</p>
+                <p class="mt-0.5 text-xs text-blue-100/75 leading-relaxed">Consulte mesmo ainda trabalhando na empresa</p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="flex items-start gap-3.5 pt-5 sm:pt-0 lg:pl-6">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Avaliação 5★ no Google</p>
+                <p class="mt-0.5 text-xs text-blue-100/75 leading-relaxed">Clientes reais satisfeitos</p>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <div class="gold-divider max-w-6xl mx-auto"></div>
-
     <!-- ===================================================================== -->
-    <!-- 2ª DOBRA — QUEM SOMOS (FOCO TOTAL NOS ADVOGADOS)                      -->
+    <!-- 2ª DOBRA — QUEM SOMOS (FOCO TOTAL NOS ADVOGADOS SÓCIOS)               -->
     <!-- ===================================================================== -->
-    <section id="quem-somos" class="py-20 lg:py-28 bg-obsidian-850">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="quem-somos" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
 
-        <!-- Cabeçalho da Seção -->
+        <!-- Cabeçalho -->
         <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
-            Quem defende o seu caso
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ice text-[11px] font-bold uppercase tracking-[0.2em] text-royal-600">
+            Quem atende você
           </span>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5] leading-tight">
-            Conheça os advogados à frente da Aita Advocacia.
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-sapphire-900 leading-[1.1]">
+            Experiência real e atendimento direto <span class="italic text-royal-gradient">com os sócios.</span>
           </h2>
-          <p class="mt-5 text-base sm:text-lg text-[#A1A1AA] leading-relaxed">
-            Fundada em 2012, nossa atuação une rigor técnico com atendimento direto, humano e sem juridiquês — você fala diretamente com quem conduz o seu processo.
+          <p class="mt-5 text-base font-normal text-ink-600 leading-relaxed">
+            Com <strong class="font-semibold text-sapphire-900">14 anos de experiência</strong>, unimos rigor técnico e linguagem sem juridiquês para que você entenda exatamente o que está acontecendo em cada etapa.
           </p>
         </div>
 
-        <!-- Dois Cards Imponentes Lado a Lado -->
+        <!-- 2 Cards Amplos dos Sócios -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
-          <!-- CARD 1: JOÃO PEDRO DE JESUS AITA -->
-          <article class="reveal group rounded-[28px] p-[1px] bg-gradient-to-b from-gold-500/45 via-gold-500/15 to-white/5 hover:from-gold-400/70 transition-all duration-300 shadow-gold-glow">
-            <div class="h-full rounded-[27px] bg-obsidian-800 overflow-hidden flex flex-col">
-              <!-- Área Dedicada de Retrato (Placeholder Dark & Gold pronto para foto real) -->
-              <div class="relative aspect-[16/10] sm:aspect-[16/9] bg-gradient-to-b from-obsidian-700 via-obsidian-850 to-obsidian-900 overflow-hidden flex flex-col items-center justify-center p-6 border-b border-gold-500/20">
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(212,175,55,0.14),transparent_65%)]"></div>
-
-                <!-- Selo Cargo no topo esquerdo -->
-                <span class="absolute top-5 left-5 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] bg-obsidian-900/85 border border-gold-500/35 text-gold-300">
-                  Sócio Fundador
-                </span>
-
-                <!-- Selo OAB no topo direito -->
-                <span class="absolute top-5 right-5 px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-900/85 border border-white/10 text-[#F5F5F5]">
-                  OAB/RS 86.089
-                </span>
-
-                <!-- Moldura de Retrato Estilizada -->
-                <div class="relative z-10 flex flex-col items-center text-center mt-4">
-                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-gold-500/45 bg-gradient-to-br from-gold-500/15 to-obsidian-950 flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform duration-300">
-                    <span class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient">JP</span>
-                  </div>
-                  <span class="mt-3 text-[11px] uppercase tracking-[0.22em] text-[#A1A1AA]">
-                    Espaço reservado para retrato oficial
-                  </span>
+          <!-- Sócio 1: João Pedro de Jesus Aita -->
+          <article class="reveal card-fluid group rounded-[32px] bg-silk border border-hairline shadow-ethereal p-8 sm:p-10 flex flex-col">
+            <!-- Retrato em Arco Azul Safira -->
+            <div class="w-full max-w-[260px] mx-auto mb-8">
+              <div class="arch-sapphire aspect-[4/4.4] p-6 flex flex-col items-center justify-center text-center shadow-lg relative overflow-hidden">
+                <div class="w-20 h-20 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
+                  <span class="font-serif italic text-3xl font-bold text-white">JP</span>
                 </div>
+                <span class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-100">
+                  Dr. João Pedro Aita
+                </span>
+                <span class="mt-1 text-[11px] text-blue-200/75">
+                  Espaço para foto oficial
+                </span>
               </div>
+            </div>
 
-              <!-- Informações e Credenciais -->
-              <div class="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+            <div class="flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-hairline">
                 <div>
-                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F5]">
+                  <h3 class="font-serif text-3xl font-bold text-sapphire-900">
                     João Pedro de Jesus Aita
                   </h3>
-                  <p class="mt-1 text-sm font-medium text-gold-400">
-                    Sócio Fundador · OAB/RS 86.089
+                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-600 mt-1">
+                    Sócio Fundador
                   </p>
-
-                  <div class="gold-divider my-6"></div>
-
-                  <ul class="space-y-3.5 text-sm sm:text-base text-[#E5E5E5]">
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Fundador da Aita Advocacia (2012)</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Bacharel em Direito pela PUCRS (2011)</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Pós-graduado em Direito do Trabalho e Processo do Trabalho pela PUCRS (2018)</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Pós-graduado em Direito Previdenciário pelo IDC (2019)</span>
-                    </li>
-                  </ul>
                 </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-royal-600 text-white text-xs font-bold tracking-wide shadow-sm">
+                  OAB/RS 86.089
+                </span>
               </div>
+
+              <!-- Destaque Assertivo -->
+              <div class="mt-5 p-4 rounded-2xl bg-mist border-l-4 border-royal-600">
+                <p class="text-sm font-semibold text-sapphire-900 leading-snug">
+                  14 anos de experiência prática em Direito do Trabalho e Previdenciário
+                </p>
+              </div>
+
+              <!-- Formação Detalhada -->
+              <ul class="mt-5 space-y-2.5 text-sm text-ink-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-600 mt-2 shrink-0"></span>
+                  <span>Bacharel em Direito pela <strong class="font-semibold text-sapphire-900">PUCRS</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-600 mt-2 shrink-0"></span>
+                  <span>Pós-graduado em Direito do Trabalho e Processo do Trabalho pela <strong class="font-semibold text-sapphire-900">PUCRS</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-600 mt-2 shrink-0"></span>
+                  <span>Pós-graduado em Direito Previdenciário pelo <strong class="font-semibold text-sapphire-900">IDC</strong></span>
+                </li>
+              </ul>
+
+              <p class="mt-6 pt-5 border-t border-hairline text-xs sm:text-sm text-ink-600">
+                <strong class="font-semibold text-royal-600 uppercase tracking-wider text-[11px] block mb-1">Foco de atuação</strong>
+                Estratégia processual, negociações e acompanhamento próximo.
+              </p>
             </div>
           </article>
 
-          <!-- CARD 2: GUSTAVO UHLMANN LACERDA -->
-          <article class="reveal group rounded-[28px] p-[1px] bg-gradient-to-b from-gold-500/45 via-gold-500/15 to-white/5 hover:from-gold-400/70 transition-all duration-300 shadow-gold-glow">
-            <div class="h-full rounded-[27px] bg-obsidian-800 overflow-hidden flex flex-col">
-              <!-- Área Dedicada de Retrato (Placeholder Dark & Gold pronto para foto real) -->
-              <div class="relative aspect-[16/10] sm:aspect-[16/9] bg-gradient-to-b from-obsidian-700 via-obsidian-850 to-obsidian-900 overflow-hidden flex flex-col items-center justify-center p-6 border-b border-gold-500/20">
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(212,175,55,0.14),transparent_65%)]"></div>
-
-                <!-- Selo Cargo no topo esquerdo -->
-                <span class="absolute top-5 left-5 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] bg-obsidian-900/85 border border-gold-500/35 text-gold-300">
-                  Advogado Sócio
-                </span>
-
-                <!-- Selo OAB no topo direito -->
-                <span class="absolute top-5 right-5 px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-900/85 border border-white/10 text-[#F5F5F5]">
-                  OAB/RS 130.968
-                </span>
-
-                <!-- Moldura de Retrato Estilizada -->
-                <div class="relative z-10 flex flex-col items-center text-center mt-4">
-                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-gold-500/45 bg-gradient-to-br from-gold-500/15 to-obsidian-950 flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform duration-300">
-                    <span class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient">GL</span>
-                  </div>
-                  <span class="mt-3 text-[11px] uppercase tracking-[0.22em] text-[#A1A1AA]">
-                    Espaço reservado para retrato oficial
-                  </span>
+          <!-- Sócio 2: Gustavo Uhlmann Lacerda -->
+          <article class="reveal delay-100 card-fluid group rounded-[32px] bg-silk border border-hairline shadow-ethereal p-8 sm:p-10 flex flex-col">
+            <!-- Retrato em Arco Azul Safira -->
+            <div class="w-full max-w-[260px] mx-auto mb-8">
+              <div class="arch-sapphire aspect-[4/4.4] p-6 flex flex-col items-center justify-center text-center shadow-lg relative overflow-hidden">
+                <div class="w-20 h-20 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
+                  <span class="font-serif italic text-3xl font-bold text-white">GL</span>
                 </div>
+                <span class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-100">
+                  Dr. Gustavo Lacerda
+                </span>
+                <span class="mt-1 text-[11px] text-blue-200/75">
+                  Espaço para foto oficial
+                </span>
               </div>
+            </div>
 
-              <!-- Informações e Credenciais -->
-              <div class="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+            <div class="flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-hairline">
                 <div>
-                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F5]">
+                  <h3 class="font-serif text-3xl font-bold text-sapphire-900">
                     Gustavo Uhlmann Lacerda
                   </h3>
-                  <p class="mt-1 text-sm font-medium text-gold-400">
-                    Advogado Sócio · OAB/RS 130.968
+                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-600 mt-1">
+                    Advogado Sócio
                   </p>
-
-                  <div class="gold-divider my-6"></div>
-
-                  <ul class="space-y-3.5 text-sm sm:text-base text-[#E5E5E5]">
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Sócio de serviços na Aita Advocacia</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Bacharel em Direito pela UFRGS</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                      <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </span>
-                      <span>Membro colaborador do GATRA/UFRGS desde 2023</span>
-                    </li>
-                  </ul>
                 </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-royal-600 text-white text-xs font-bold tracking-wide shadow-sm">
+                  OAB/RS 130.968
+                </span>
               </div>
+
+              <!-- Destaque Assertivo -->
+              <div class="mt-5 p-4 rounded-2xl bg-mist border-l-4 border-royal-600">
+                <p class="text-sm font-semibold text-sapphire-900 leading-snug">
+                  Atuação focada em soluções ágeis e defesa técnica trabalhista
+                </p>
+              </div>
+
+              <!-- Formação Detalhada -->
+              <ul class="mt-5 space-y-2.5 text-sm text-ink-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-600 mt-2 shrink-0"></span>
+                  <span>Bacharel em Direito pela <strong class="font-semibold text-sapphire-900">UFRGS</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-royal-600 mt-2 shrink-0"></span>
+                  <span>Membro colaborador do <strong class="font-semibold text-sapphire-900">GATRA/UFRGS</strong> desde 2023</span>
+                </li>
+              </ul>
+
+              <p class="mt-6 pt-5 border-t border-hairline text-xs sm:text-sm text-ink-600">
+                <strong class="font-semibold text-royal-600 uppercase tracking-wider text-[11px] block mb-1">Foco de atuação</strong>
+                Análise detalhada de cálculos, provas digitais e atendimento consultivo.
+              </p>
             </div>
           </article>
+        </div>
 
+        <!-- Faixa de 3 Diferenciais -->
+        <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-mist/90 border border-hairline p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-silk text-royal-600 border border-hairline shadow-sm flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-sapphire-900">Comunicação clara (sem juridiquês)</p>
+          </div>
+
+          <div class="rounded-2xl bg-mist/90 border border-hairline p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-silk text-royal-600 border border-hairline shadow-sm flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-sapphire-900">Atendimento humanizado e direto</p>
+          </div>
+
+          <div class="rounded-2xl bg-mist/90 border border-hairline p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-silk text-royal-600 border border-hairline shadow-sm flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-sapphire-900">Acompanhamento ágil 100% digital</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="gold-divider max-w-6xl mx-auto"></div>
-
     <!-- ===================================================================== -->
-    <!-- 3ª DOBRA — ÁREAS DE ATUAÇÃO                                           -->
+    <!-- 3ª DOBRA — ÁREAS DE ATUAÇÃO (CARD TRABALHISTA EM AZUL SAFIRA PROFUNDO)-->
     <!-- ===================================================================== -->
-    <section id="areas-atuacao" class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="areas" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-mist/55">
+      <div class="max-w-6xl mx-auto">
 
         <!-- Cabeçalho -->
         <div class="max-w-2xl mb-14 reveal">
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Áreas de Atuação</span>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5] leading-tight">
-            Como podemos proteger o que é seu.
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ice text-[11px] font-bold uppercase tracking-[0.2em] text-royal-600">
+            Áreas de Atuação
+          </span>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-sapphire-900 leading-[1.1]">
+            Como podemos proteger <span class="italic text-royal-gradient">o que é seu.</span>
           </h2>
         </div>
 
-        <!-- Card Principal em Destaque: Direito Trabalhista -->
-        <div class="reveal relative rounded-3xl p-[1.5px] bg-gradient-to-br from-gold-400/70 via-gold-600/30 to-obsidian-700 shadow-gold-glow mb-10">
-          <div class="rounded-[22px] bg-gradient-to-br from-obsidian-800 via-[#101010] to-obsidian-950 p-7 sm:p-10 lg:p-12">
-            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-              <div class="lg:max-w-3xl space-y-6">
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] bg-gold-500/15 border border-gold-400/40 text-gold-300">
-                    Especialidade
-                  </span>
-                  <span class="text-xs text-[#A1A1AA]">Atendimento para todo o Brasil</span>
-                </div>
+        <!-- CARD PRINCIPAL EM ALTO CONTRASTE: AZUL MARINHO / SAFIRA PROFUNDO (#0B2545) -->
+        <div class="reveal relative overflow-hidden rounded-[34px] bg-gradient-to-br from-sapphire-900 via-sapphire-800 to-sapphire-900 p-8 sm:p-11 lg:p-14 shadow-sapphire-glow text-white mb-10">
+          <!-- Brilho azul royal sutil no fundo -->
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-royal-600/25 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-                <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-[#F5F5F5]">
+          <div class="relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/15">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-royal-600/30 border border-royal-400/40 text-[11px] font-bold uppercase tracking-[0.18em] text-royal-400">
+                  Nossa Especialidade Principal
+                </span>
+                <h3 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-white">
                   Direito Trabalhista
                 </h3>
+                <p class="mt-3 text-base text-blue-100/90 leading-relaxed">
+                  Defendemos o trabalhador em todas as etapas — da <strong class="font-semibold text-white">conferência da rescisão</strong> à <strong class="font-semibold text-white">recuperação de valores não pagos</strong>.
+                </p>
+              </div>
+            </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                  <div class="flex items-start gap-3">
-                    <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
-                    <p class="text-sm sm:text-base text-[#E5E5E5]">Demissão e cálculo de rescisão (justa causa, pedido de demissão ou rescisão indireta)</p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
-                    <p class="text-sm sm:text-base text-[#E5E5E5]">Horas extras, adicional noturno, insalubridade e periculosidade</p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
-                    <p class="text-sm sm:text-base text-[#E5E5E5]">Trabalho sem carteira assinada e depósitos de FGTS atrasados</p>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="w-5 h-5 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </span>
-                    <p class="text-sm sm:text-base text-[#E5E5E5]">Acidentes de trabalho, doenças ocupacionais e assédio moral</p>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-[#A1A1AA] pt-2 border-t border-white/10">
-                  Assessoria preventiva e contenciosa também para empresas.
+            <!-- Grade Detalhada em 2 Colunas (8 Situações Práticas) -->
+            <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Rescisão e verbas não pagas</strong> (demissão sem justa causa, reversão de justa causa e rescisão indireta)
                 </p>
               </div>
 
-              <!-- CTA Específico Trabalhista -->
-              <div class="lg:self-center shrink-0">
-                <a
-                  href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Trabalhista."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-whatsapp-700 hover:to-whatsapp-600 text-white font-semibold text-sm sm:text-base shadow-whatsapp-glow hover:scale-[1.02] transition-all"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
-                  </svg>
-                  <span>Falar sobre caso trabalhista</span>
-                </a>
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Horas extras</strong>, banco de horas irregular e intervalo não respeitado
+                </p>
               </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Trabalho sem carteira assinada</strong> (reconhecimento de vínculo empregatício)
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">FGTS atrasado ou não depositado</strong> + multa de 40%
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Adicionais</strong> de insalubridade, periculosidade e adicional noturno
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Acidentes de trabalho</strong>, doenças ocupacionais e estabilidade
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Assédio moral</strong>, desvios e acúmulo de função
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <span class="w-6 h-6 rounded-full bg-royal-400/20 border border-royal-400/40 text-royal-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <p class="text-sm sm:text-[15px] text-blue-50 leading-relaxed">
+                  <strong class="font-semibold text-white">Assessoria preventiva</strong> e defesa trabalhista para empresas
+                </p>
+              </div>
+            </div>
+
+            <!-- CTA Direto no Card -->
+            <div class="mt-10 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <p class="text-sm text-blue-100/85">
+                Identificou alguma dessas situações? Tire sua dúvida agora com sigilo total.
+              </p>
+              <a
+                href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20avaliar%20meu%20caso%20trabalhista."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wa w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-semibold shadow-wa-soft shrink-0"
+              >
+                <span>Quero avaliar meu caso trabalhista no WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -543,176 +832,167 @@
         <!-- 4 Cards Secundários -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Previdenciário -->
-          <div class="reveal group rounded-2xl border border-white/10 hover:border-gold-500/45 bg-obsidian-800/70 p-6 flex flex-col justify-between transition-all duration-300">
+          <div class="reveal card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-7 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-4 group-hover:border-gold-400/50 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h4 class="font-serif text-xl font-semibold text-[#F5F5F5]">Direito Previdenciário</h4>
-              <p class="mt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
-                Aposentadorias, auxílio-doença, auxílio-acidente, pensão por morte e BPC/LOAS.
+              <h4 class="font-serif text-2xl font-bold text-sapphire-900">Direito Previdenciário</h4>
+              <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+                Aposentadorias (idade, especial, invalidez), auxílio-doença, auxílio-acidente, pensão por morte e BPC/LOAS.
               </p>
             </div>
             <a
               href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Previdenci%C3%A1rio."
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-royal-600 hover:text-sapphire-900 transition-colors"
             >
-              <span>Consultar via WhatsApp</span>
-              <span aria-hidden="true">→</span>
+              <span>Falar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <!-- Família e Sucessões -->
-          <div class="reveal group rounded-2xl border border-white/10 hover:border-gold-500/45 bg-obsidian-800/70 p-6 flex flex-col justify-between transition-all duration-300">
+          <div class="reveal delay-100 card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-7 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-4 group-hover:border-gold-400/50 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-              </div>
-              <h4 class="font-serif text-xl font-semibold text-[#F5F5F5]">Família e Sucessões</h4>
-              <p class="mt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
-                Divórcio, pensão alimentícia, guarda, união estável e inventários.
+              <h4 class="font-serif text-2xl font-bold text-sapphire-900">Família e Sucessões</h4>
+              <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+                Divórcio consensual ou litigioso, pensão alimentícia, guarda, união estável e inventários.
               </p>
             </div>
             <a
-              href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20de%20Fam%C3%ADlia%20e%20Sucess%C3%B5es."
+              href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20em%20Fam%C3%ADlia%20e%20Sucess%C3%B5es."
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-royal-600 hover:text-sapphire-900 transition-colors"
             >
-              <span>Consultar via WhatsApp</span>
-              <span aria-hidden="true">→</span>
+              <span>Falar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <!-- Cível e Consumidor -->
-          <div class="reveal group rounded-2xl border border-white/10 hover:border-gold-500/45 bg-obsidian-800/70 p-6 flex flex-col justify-between transition-all duration-300">
+          <div class="reveal delay-200 card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-7 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-4 group-hover:border-gold-400/50 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h4 class="font-serif text-xl font-semibold text-[#F5F5F5]">Cível e Consumidor</h4>
-              <p class="mt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
-                Contratos, indenizações, cobranças e defesa do consumidor.
+              <h4 class="font-serif text-2xl font-bold text-sapphire-900">Cível e Consumidor</h4>
+              <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+                Quebra de contratos, indenizações por danos morais/materiais, cobranças indevidas e defesa do consumidor.
               </p>
             </div>
             <a
               href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20C%C3%ADvel%20e%20Consumidor."
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-royal-600 hover:text-sapphire-900 transition-colors"
             >
-              <span>Consultar via WhatsApp</span>
-              <span aria-hidden="true">→</span>
+              <span>Falar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <!-- Direito de Trânsito -->
-          <div class="reveal group rounded-2xl border border-white/10 hover:border-gold-500/45 bg-obsidian-800/70 p-6 flex flex-col justify-between transition-all duration-300">
+          <div class="reveal delay-300 card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-7 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-4 group-hover:border-gold-400/50 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h4 class="font-serif text-xl font-semibold text-[#F5F5F5]">Direito de Trânsito</h4>
-              <p class="mt-2.5 text-sm text-[#A1A1AA] leading-relaxed">
-                Recursos de multas, suspensão da CNH e indenizações por acidentes.
+              <h4 class="font-serif text-2xl font-bold text-sapphire-900">Direito de Trânsito</h4>
+              <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+                Recursos contra multas, defesa em suspensão/cassação da CNH e indenizações em acidentes.
               </p>
             </div>
             <a
               href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20de%20Tr%C3%A2nsito."
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+              class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-royal-600 hover:text-sapphire-900 transition-colors"
             >
-              <span>Consultar via WhatsApp</span>
-              <span aria-hidden="true">→</span>
+              <span>Falar no WhatsApp</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
-
       </div>
     </section>
-
-    <div class="gold-divider max-w-6xl mx-auto"></div>
 
     <!-- ===================================================================== -->
     <!-- 4ª DOBRA — COMO NOSSO ESCRITÓRIO TE AJUDA                             -->
     <!-- ===================================================================== -->
-    <section id="como-ajudamos" class="py-20 lg:py-28 bg-obsidian-850">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="como-ajudamos" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
 
         <!-- Cabeçalho -->
-        <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Como Nosso Escritório Te Ajuda</span>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5] leading-tight">
-            Do primeiro contato à solução: simples e sem enrolação.
+        <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ice text-[11px] font-bold uppercase tracking-[0.2em] text-royal-600">
+            Passo a Passo Simples
+          </span>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-sapphire-900 leading-[1.1]">
+            Do primeiro contato à solução: <span class="italic text-royal-gradient">sem enrolação.</span>
           </h2>
         </div>
 
-        <!-- 3 Passos Numerados -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-12">
+        <!-- 3 Passos Conectados -->
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+          <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-ice via-royal-600/35 to-ice pointer-events-none" aria-hidden="true"></div>
+
           <!-- Passo 01 -->
-          <div class="reveal relative rounded-3xl border border-white/10 bg-obsidian-800/80 p-7 sm:p-8">
-            <span class="font-serif text-5xl font-semibold text-gold-gradient leading-none">01</span>
-            <h3 class="mt-5 font-serif text-xl sm:text-2xl font-semibold text-[#F5F5F5]">
-              Você explica a sua situação
+          <div class="reveal card-fluid relative rounded-[28px] bg-silk border border-hairline shadow-ethereal p-8">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-royal-600 text-white font-serif italic text-2xl font-bold shadow-sm">
+              01
+            </span>
+            <h3 class="mt-6 font-serif text-2xl font-bold text-sapphire-900">
+              Você chama e explica a situação
             </h3>
-            <p class="mt-3 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              Chama no WhatsApp e conta brevemente o que aconteceu.
+            <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+              Envie uma mensagem no WhatsApp. Nossa equipe acolhe seu relato de forma <strong class="font-semibold text-sapphire-900">rápida e 100% sigilosa</strong>.
             </p>
           </div>
 
           <!-- Passo 02 -->
-          <div class="reveal relative rounded-3xl border border-gold-500/25 bg-obsidian-800/90 p-7 sm:p-8 shadow-gold-glow">
-            <span class="font-serif text-5xl font-semibold text-gold-gradient leading-none">02</span>
-            <h3 class="mt-5 font-serif text-xl sm:text-2xl font-semibold text-[#F5F5F5]">
-              Análise estratégica do caso
+          <div class="reveal delay-100 card-fluid relative rounded-[28px] bg-silk border border-hairline shadow-ethereal p-8">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-royal-600 text-white font-serif italic text-2xl font-bold shadow-sm">
+              02
+            </span>
+            <h3 class="mt-6 font-serif text-2xl font-bold text-sapphire-900">
+              Análise estratégica dos seus direitos
             </h3>
-            <p class="mt-3 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              Agendamos uma conversa rápida (online ou presencial) para avaliar seus direitos reais e o melhor caminho.
+            <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+              Conversamos por vídeo, telefone ou presencialmente para <strong class="font-semibold text-sapphire-900">calcular o que você tem a receber</strong> e definir o melhor caminho.
             </p>
           </div>
 
           <!-- Passo 03 -->
-          <div class="reveal relative rounded-3xl border border-white/10 bg-obsidian-800/80 p-7 sm:p-8">
-            <span class="font-serif text-5xl font-semibold text-gold-gradient leading-none">03</span>
-            <h3 class="mt-5 font-serif text-xl sm:text-2xl font-semibold text-[#F5F5F5]">
-              Ação com transparência
+          <div class="reveal delay-200 card-fluid relative rounded-[28px] bg-silk border border-hairline shadow-ethereal p-8">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-royal-600 text-white font-serif italic text-2xl font-bold shadow-sm">
+              03
+            </span>
+            <h3 class="mt-6 font-serif text-2xl font-bold text-sapphire-900">
+              Atuação transparente até o fim
             </h3>
-            <p class="mt-3 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              Você acompanha cada etapa com linguagem clara, sabendo exatamente o que está acontecendo no seu processo.
+            <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+              Cuidamos de toda a parte técnica e burocrática enquanto você acompanha <strong class="font-semibold text-sapphire-900">cada avanço em linguagem simples</strong>.
             </p>
           </div>
         </div>
 
         <!-- Box de Quebra de Objeção -->
-        <div class="reveal max-w-4xl mx-auto rounded-2xl border border-gold-500/30 bg-gradient-to-r from-gold-500/10 via-obsidian-800 to-gold-500/5 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
-          <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
+        <div class="reveal max-w-4xl mx-auto rounded-[28px] bg-mist border border-hairline border-l-[6px] border-l-royal-600 shadow-ethereal p-7 sm:p-9">
+          <p class="text-base font-bold text-sapphire-900">
+            O que ajuda a ter em mãos na primeira conversa:
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-full bg-silk border border-hairline text-xs sm:text-sm font-medium text-sapphire-900">Carteira de Trabalho (física ou digital)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-silk border border-hairline text-xs sm:text-sm font-medium text-sapphire-900">Contracheques</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-silk border border-hairline text-xs sm:text-sm font-medium text-sapphire-900">Termo de Rescisão</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-silk border border-hairline text-xs sm:text-sm font-medium text-sapphire-900">Prints ou conversas com a empresa</span>
           </div>
-          <p class="text-sm sm:text-base text-[#E5E5E5] leading-relaxed">
-            <strong class="text-gold-300 font-semibold">O que ajuda a ter em mãos:</strong> Carteira de trabalho (física ou digital), contracheques, termo de rescisão ou mensagens da empresa. <span class="text-[#F5F5F5] font-medium">Não tem tudo agora? Fale com a gente mesmo assim — nós te orientamos.</span>
+          <p class="mt-5 text-sm sm:text-[15px] font-bold text-sapphire-900">
+            Falta algum documento? Não tem problema — chame mesmo assim e nós orientamos como conseguir.
           </p>
         </div>
 
         <!-- Botão CTA Centralizado -->
-        <div class="mt-10 text-center reveal">
+        <div class="mt-11 text-center reveal">
           <a
-            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20entender%20meus%20direitos."
+            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20dar%20o%20primeiro%20passo%20para%20entender%20meus%20direitos."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-whatsapp-700 hover:to-whatsapp-600 text-white font-semibold text-base shadow-whatsapp-glow hover:scale-[1.02] transition-all duration-200"
+            class="btn-wa inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full text-base font-semibold shadow-wa-soft"
           >
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
@@ -720,264 +1000,269 @@
             <span>Nos chame no WhatsApp</span>
           </a>
         </div>
-
       </div>
     </section>
-
-    <div class="gold-divider max-w-6xl mx-auto"></div>
 
     <!-- ===================================================================== -->
     <!-- 5ª DOBRA — ESCRITÓRIO FÍSICO X ONLINE + PROVAS SOCIAIS                -->
     <!-- ===================================================================== -->
-    <section id="atendimento" class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="atendimento" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-mist/55">
+      <div class="max-w-6xl mx-auto">
 
         <!-- Cabeçalho -->
         <div class="max-w-3xl mx-auto text-center mb-16 reveal">
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Praticidade & Confiança</span>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5] leading-tight">
-            A segurança de um escritório físico com a praticidade do 100% online.
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ice text-[11px] font-bold uppercase tracking-[0.2em] text-royal-600">
+            Praticidade e Segurança
+          </span>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-sapphire-900 leading-[1.1]">
+            A solidez de um escritório físico com a agilidade do <span class="italic text-royal-gradient">100% online.</span>
           </h2>
         </div>
 
-        <!-- Bloco em 2 Colunas -->
+        <!-- Bloco Comparativo em 2 Colunas -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
-          <!-- Coluna 1: Atendimento Online -->
-          <div class="reveal rounded-3xl p-[1.5px] bg-gradient-to-br from-gold-400/65 via-gold-600/25 to-obsidian-800 shadow-gold-glow">
-            <div class="h-full rounded-[22px] bg-obsidian-800/95 p-8 sm:p-10 flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/35 text-xs font-semibold uppercase tracking-widest text-gold-300">
-                  Todo o Brasil
-                </div>
-                <h3 class="mt-5 font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F5]">
-                  Atendimento Online (Todo o Brasil)
-                </h3>
-                <p class="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Resolva tudo pelo celular ou computador, sem perder tempo em deslocamentos. Reuniões por vídeo, envio de documentos e assinatura digital com total validade jurídica.
-                </p>
-              </div>
-              <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3 text-xs text-gold-300">
-                <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-gold-500/20">Reuniões por vídeo</span>
-                <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-gold-500/20">Envio pelo WhatsApp</span>
-                <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-gold-500/20">Assinatura digital</span>
-              </div>
+
+          <!-- Coluna 1: Atendimento Online (Destaque Azul Royal Sutil) -->
+          <div class="reveal card-fluid rounded-[32px] bg-gradient-to-br from-ice/75 via-mist to-silk border-2 border-royal-600/25 shadow-ethereal p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-royal-600 text-white text-[11px] font-bold uppercase tracking-[0.16em]">
+                Todo o Brasil
+              </span>
+              <h3 class="mt-5 font-serif text-3xl font-bold text-sapphire-900">
+                Atendimento Online — Todo o Brasil
+              </h3>
+              <ul class="mt-6 space-y-3.5 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-royal-600/15 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Resolva sem sair de casa ou do trabalho, <strong class="font-semibold text-sapphire-900">pelo celular ou computador</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-royal-600/15 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Reuniões por videochamada, envio de documentos pelo WhatsApp e <strong class="font-semibold text-sapphire-900">assinatura digital com plena validade jurídica</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-royal-600/15 text-royal-600 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Processos 100% digitais com a mesma proximidade do atendimento presencial.</span>
+                </li>
+              </ul>
             </div>
           </div>
 
           <!-- Coluna 2: Escritório Físico -->
-          <div class="reveal rounded-3xl border border-white/10 bg-obsidian-800/75 p-8 sm:p-10 flex flex-col justify-between">
+          <div class="reveal delay-100 card-fluid rounded-[32px] bg-silk border border-hairline shadow-ethereal p-8 sm:p-10 flex flex-col justify-between">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-semibold uppercase tracking-widest text-[#A1A1AA]">
+              <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-mist border border-hairline text-[11px] font-bold uppercase tracking-[0.16em] text-sapphire-900">
                 Porto Alegre / RS
-              </div>
-              <h3 class="mt-5 font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F5]">
-                Escritório Físico (Porto Alegre/RS)
+              </span>
+              <h3 class="mt-5 font-serif text-3xl font-bold text-sapphire-900">
+                Escritório Físico — Porto Alegre/RS
               </h3>
-              <p class="mt-4 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                Prefere conversar pessoalmente? Nossa sede está de portas abertas na <strong class="text-[#F5F5F5] font-medium">Av. Ipiranga, 40, conj. 1307, Praia de Belas – Porto Alegre/RS</strong>.
-              </p>
-              <p class="mt-2 text-xs sm:text-sm text-[#A1A1AA]">
-                Horário de atendimento: Segunda a Sexta, das 9h às 18h.
-              </p>
+              <ul class="mt-6 space-y-3.5 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-mist text-sapphire-900 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span>Estrutura consolidada em localização central para quem prefere conversar pessoalmente.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-mist text-sapphire-900 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong class="font-semibold text-sapphire-900">Endereço:</strong> Av. Ipiranga, 40, conj. 1307 – Praia de Belas, Porto Alegre – RS.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-mist text-sapphire-900 flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                  <span><strong class="font-semibold text-sapphire-900">Horário:</strong> Segunda a sexta, das 9h às 18h.</span>
+                </li>
+              </ul>
             </div>
-            <div class="mt-8 pt-6 border-t border-white/10">
+            <div class="mt-8 pt-6 border-t border-hairline">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Av.+Ipiranga+40+conj+1307+Praia+de+Belas+Porto+Alegre+RS"
+                href="https://maps.google.com/?q=Av.+Ipiranga,+40,+conj.+1307,+Praia+de+Belas,+Porto+Alegre,+RS"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold-500/35 bg-gold-500/10 hover:bg-gold-500/20 text-sm font-medium text-gold-300 transition-colors"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mist hover:bg-ice text-sm font-semibold text-sapphire-900 transition-colors"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>Ver no Google Maps</span>
-                <span aria-hidden="true">→</span>
+                <span>Abrir no Google Maps</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Provas Sociais (3 Avaliações Reais do Google) -->
+        <!-- Provas Sociais (Avaliações Reais do Google) -->
         <div class="reveal">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div class="flex items-center gap-1 text-gold-400 mb-2" aria-label="5 estrelas">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-silk border border-hairline shadow-sm mb-3">
+                <span class="text-amber-400 text-sm tracking-widest">★★★★★</span>
+                <span class="text-xs font-bold text-sapphire-900">Avaliações verificadas no Google</span>
               </div>
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F5F5]">
-                O que nossos clientes dizem no Google
+              <h3 class="font-serif text-3xl sm:text-4xl font-bold text-sapphire-900">
+                O que nossos clientes dizem
               </h3>
             </div>
-            <span class="text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">Avaliações reais verificadas</span>
-          </div>
-
-          <!-- 3 Cards de Avaliações -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Depoimento 1 -->
-            <blockquote class="rounded-2xl border border-white/10 hover:border-gold-500/35 bg-obsidian-800/75 p-7 flex flex-col justify-between transition-colors">
-              <p class="text-sm sm:text-base text-[#E5E5E5] leading-relaxed italic">
-                “O Dr. João é solícito, prático e estratégico. Sempre conseguiu me deixar tranquila quanto aos passos e caminhos do processo.”
-              </p>
-              <footer class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <span class="text-sm font-semibold text-[#F5F5F5]">Camila D.</span>
-                <span class="text-xs text-gold-400 tracking-wider">★★★★★</span>
-              </footer>
-            </blockquote>
-
-            <!-- Depoimento 2 -->
-            <blockquote class="rounded-2xl border border-white/10 hover:border-gold-500/35 bg-obsidian-800/75 p-7 flex flex-col justify-between transition-colors">
-              <p class="text-sm sm:text-base text-[#E5E5E5] leading-relaxed italic">
-                “Atendimento extraordinário, com transparência, agilidade e muito profissionalismo.”
-              </p>
-              <footer class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <span class="text-sm font-semibold text-[#F5F5F5]">Giuliano P.</span>
-                <span class="text-xs text-gold-400 tracking-wider">★★★★★</span>
-              </footer>
-            </blockquote>
-
-            <!-- Depoimento 3 -->
-            <blockquote class="rounded-2xl border border-white/10 hover:border-gold-500/35 bg-obsidian-800/75 p-7 flex flex-col justify-between transition-colors">
-              <p class="text-sm sm:text-base text-[#E5E5E5] leading-relaxed italic">
-                “Excelente atendimento, personalizado de acordo com os clientes, serviço de advocacia confiável.”
-              </p>
-              <footer class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <span class="text-sm font-semibold text-[#F5F5F5]">Andrei F.</span>
-                <span class="text-xs text-gold-400 tracking-wider">★★★★★</span>
-              </footer>
-            </blockquote>
-          </div>
-
-          <!-- Link para todas as avaliações no Google -->
-          <div class="mt-8 text-center">
             <a
               href="https://www.google.com/search?q=Aita+Advocacia+Porto+Alegre+avalia%C3%A7%C3%B5es"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-medium text-gold-400 hover:text-gold-300 transition-colors"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-royal-600 hover:text-sapphire-900 transition-colors"
             >
               <span>Ver todas as avaliações no Google</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
-        </div>
 
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Camila D. -->
+            <blockquote class="card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-serif text-5xl leading-none text-royal-600 select-none">“</span>
+                <p class="mt-1 text-sm text-ink-600 leading-[1.8]">
+                  O Dr. João é solícito, prático e estratégico. Sempre conseguiu me deixar tranquila quanto aos passos e caminhos do processo.
+                </p>
+              </div>
+              <footer class="mt-7 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-sm font-bold text-sapphire-900">Camila D.</span>
+                <span class="text-xs text-amber-400 tracking-widest">★★★★★</span>
+              </footer>
+            </blockquote>
+
+            <!-- Giuliano P. -->
+            <blockquote class="card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-serif text-5xl leading-none text-royal-600 select-none">“</span>
+                <p class="mt-1 text-sm text-ink-600 leading-[1.8]">
+                  Atendimento extraordinário, com transparência, agilidade e muito profissionalismo, parabéns.
+                </p>
+              </div>
+              <footer class="mt-7 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-sm font-bold text-sapphire-900">Giuliano P.</span>
+                <span class="text-xs text-amber-400 tracking-widest">★★★★★</span>
+              </footer>
+            </blockquote>
+
+            <!-- Andrei F. -->
+            <blockquote class="card-fluid rounded-[26px] bg-silk border border-hairline shadow-ethereal p-8 flex flex-col justify-between">
+              <div>
+                <span class="font-serif text-5xl leading-none text-royal-600 select-none">“</span>
+                <p class="mt-1 text-sm text-ink-600 leading-[1.8]">
+                  Excelente atendimento, personalizado de acordo com os clientes, serviço de advocacia confiável, realizado por profissionais íntegros.
+                </p>
+              </div>
+              <footer class="mt-7 pt-4 border-t border-hairline flex items-center justify-between">
+                <span class="text-sm font-bold text-sapphire-900">Andrei F.</span>
+                <span class="text-xs text-amber-400 tracking-widest">★★★★★</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="gold-divider max-w-6xl mx-auto"></div>
-
     <!-- ===================================================================== -->
-    <!-- 6ª DOBRA — FAQ (DÚVIDAS FREQUENTES)                                   -->
+    <!-- 6ª DOBRA — FAQ (DÚVIDAS FREQUENTES EM ACORDEÃO INTERATIVO)            -->
     <!-- ===================================================================== -->
-    <section id="duvidas" class="py-20 lg:py-28 bg-obsidian-850">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" class="py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
 
-        <!-- Cabeçalho -->
         <div class="text-center mb-14 reveal">
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">FAQ</span>
-          <h2 class="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5]">
-            Dúvidas frequentes.
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ice text-[11px] font-bold uppercase tracking-[0.2em] text-royal-600">
+            Tire suas dúvidas
+          </span>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-bold text-sapphire-900 leading-[1.1]">
+            Perguntas frequentes <span class="italic text-royal-gradient">antes de começar.</span>
           </h2>
         </div>
 
-        <!-- Acordeão Interativo -->
         <div class="space-y-4 reveal" id="faq-accordion">
 
-          <!-- Pergunta 1 -->
-          <div class="faq-item rounded-2xl border border-white/10 bg-obsidian-800/80 transition-colors" data-open="true">
-            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
-              <span class="font-medium text-base sm:text-lg text-[#F5F5F5]">
+          <!-- 1 -->
+          <div class="faq-item rounded-[24px] bg-silk border border-hairline shadow-sm" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-6 text-left focus:outline-none">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-sapphire-900">
                 Qual é o prazo para entrar com uma ação trabalhista?
               </span>
-              <span class="faq-icon w-8 h-8 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 text-lg font-light">
-                −
+              <span class="faq-plus w-8 h-8 rounded-full bg-mist border border-hairline text-royal-600 flex items-center justify-center shrink-0 text-lg font-bold leading-none">
+                +
               </span>
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p class="px-6 pb-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Em regra, você tem até 2 anos após o fim do contrato para entrar com a ação, podendo cobrar direitos dos últimos 5 anos. Quanto antes avaliar, mais seguro.
+                <p class="px-7 pb-6 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                  Em regra, você tem <strong class="font-semibold text-sapphire-900">até 2 anos após o fim do contrato</strong> para entrar com a ação, podendo cobrar direitos dos <strong class="font-semibold text-sapphire-900">últimos 5 anos</strong>. Quanto antes avaliar, mais seguro.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Pergunta 2 -->
-          <div class="faq-item rounded-2xl border border-white/10 bg-obsidian-800/80 transition-colors" data-open="false">
-            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
-              <span class="font-medium text-base sm:text-lg text-[#F5F5F5]">
+          <!-- 2 -->
+          <div class="faq-item rounded-[24px] bg-silk border border-hairline shadow-sm" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-6 text-left focus:outline-none">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-sapphire-900">
                 Posso consultar um advogado mesmo ainda trabalhando na empresa?
               </span>
-              <span class="faq-icon w-8 h-8 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 text-lg font-light">
+              <span class="faq-plus w-8 h-8 rounded-full bg-mist border border-hairline text-royal-600 flex items-center justify-center shrink-0 text-lg font-bold leading-none">
                 +
               </span>
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p class="px-6 pb-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Sim. Toda conversa é 100% sigilosa. Você pode tirar dúvidas e entender seus direitos antes de tomar qualquer decisão.
+                <p class="px-7 pb-6 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                  Sim. O <strong class="font-semibold text-sapphire-900">sigilo é 100% garantido pelo estatuto da OAB</strong>; você tira todas as suas dúvidas e entende seus direitos sem a empresa saber.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Pergunta 3 -->
-          <div class="faq-item rounded-2xl border border-white/10 bg-obsidian-800/80 transition-colors" data-open="false">
-            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
-              <span class="font-medium text-base sm:text-lg text-[#F5F5F5]">
+          <!-- 3 -->
+          <div class="faq-item rounded-[24px] bg-silk border border-hairline shadow-sm" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-6 text-left focus:outline-none">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-sapphire-900">
                 Moro fora de Porto Alegre. O atendimento online funciona mesmo?
               </span>
-              <span class="faq-icon w-8 h-8 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 text-lg font-light">
+              <span class="faq-plus w-8 h-8 rounded-full bg-mist border border-hairline text-royal-600 flex items-center justify-center shrink-0 text-lg font-bold leading-none">
                 +
               </span>
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p class="px-6 pb-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Sim. Hoje os processos trabalhistas são digitais. Atendemos clientes em todo o Brasil com a mesma proximidade: reuniões por vídeo, WhatsApp direto e assinatura eletrônica segura.
+                <p class="px-7 pb-6 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                  Sim. Hoje os <strong class="font-semibold text-sapphire-900">processos trabalhistas são digitais no Brasil inteiro</strong>. Tudo é resolvido com praticidade por vídeo, WhatsApp e assinatura eletrônica segura.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Pergunta 4 -->
-          <div class="faq-item rounded-2xl border border-white/10 bg-obsidian-800/80 transition-colors" data-open="false">
-            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
-              <span class="font-medium text-base sm:text-lg text-[#F5F5F5]">
+          <!-- 4 -->
+          <div class="faq-item rounded-[24px] bg-silk border border-hairline shadow-sm" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-6 text-left focus:outline-none">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-sapphire-900">
                 Preciso ter todos os documentos prontos antes de chamar?
               </span>
-              <span class="faq-icon w-8 h-8 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 text-lg font-light">
+              <span class="faq-plus w-8 h-8 rounded-full bg-mist border border-hairline text-royal-600 flex items-center justify-center shrink-0 text-lg font-bold leading-none">
                 +
               </span>
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p class="px-6 pb-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Não. Se você tiver a Carteira de Trabalho Digital ou algum comprovante, já ajuda bastante. Se faltar algo, nossa equipe orienta como conseguir.
+                <p class="px-7 pb-6 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                  Não. Se você tiver a <strong class="font-semibold text-sapphire-900">Carteira de Trabalho Digital</strong> já ajuda muito — e se faltar qualquer documento, nós orientamos exatamente como obter.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Pergunta 5 -->
-          <div class="faq-item rounded-2xl border border-white/10 bg-obsidian-800/80 transition-colors" data-open="false">
-            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none">
-              <span class="font-medium text-base sm:text-lg text-[#F5F5F5]">
+          <!-- 5 -->
+          <div class="faq-item rounded-[24px] bg-silk border border-hairline shadow-sm" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-7 py-6 text-left focus:outline-none">
+              <span class="font-serif text-xl sm:text-2xl font-bold text-sapphire-900">
                 O escritório também atende empresas?
               </span>
-              <span class="faq-icon w-8 h-8 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 text-lg font-light">
+              <span class="faq-plus w-8 h-8 rounded-full bg-mist border border-hairline text-royal-600 flex items-center justify-center shrink-0 text-lg font-bold leading-none">
                 +
               </span>
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p class="px-6 pb-6 text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-                  Sim, prestamos assessoria trabalhista consultiva e contenciosa para empresas que buscam segurança jurídica.
+                <p class="px-7 pb-6 text-sm sm:text-[15px] text-ink-600 leading-relaxed">
+                  Sim. Prestamos <strong class="font-semibold text-sapphire-900">assessoria trabalhista preventiva e contenciosa</strong> para empresas que buscam segurança jurídica.
                 </p>
               </div>
             </div>
@@ -988,109 +1273,114 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 7ª DOBRA — FECHAMENTO + RODAPÉ                                        -->
+    <!-- 7ª DOBRA — FECHAMENTO EM AZUL SAFIRA PROFUNDO (ALTA CONVERSÃO)        -->
     <!-- ===================================================================== -->
-    <section class="relative py-20 lg:py-24 overflow-hidden">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Card de Fechamento -->
-        <div class="reveal relative rounded-[32px] p-[1.5px] bg-gradient-to-br from-gold-400/60 via-gold-600/25 to-obsidian-800 shadow-gold-glow overflow-hidden">
-          <div class="relative rounded-[30px] bg-obsidian-800 px-6 py-14 sm:px-12 sm:py-16 text-center overflow-hidden">
-            <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-[260px] rounded-full bg-gold-500/15 blur-[95px]"></div>
+    <section class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal relative overflow-hidden rounded-[36px] bg-gradient-to-br from-sapphire-900 via-sapphire-800 to-sapphire-900 shadow-sapphire-glow px-6 py-16 sm:px-14 sm:py-20 text-center text-white">
+          <!-- Brilho radial azul royal suave -->
+          <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full bg-royal-600/30 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-            <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-              <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">Fale com a equipe</span>
-              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F5F5] leading-tight">
-                Ficou com dúvida sobre os seus direitos? <span class="text-gold-gradient italic">Vamos conversar.</span>
-              </h2>
-              <p class="text-base sm:text-lg text-[#A1A1AA]">
-                Clique no botão abaixo e fale diretamente com a nossa equipe pelo WhatsApp.
-              </p>
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-royal-600/30 border border-royal-400/40 text-[11px] font-bold uppercase tracking-[0.2em] text-royal-400">
+              Atendimento Direto e Sigiloso
+            </span>
+            <h2 class="mt-5 font-serif text-4xl sm:text-5xl font-bold text-white leading-[1.1]">
+              Ficou com dúvida sobre os seus direitos? <span class="italic text-royal-400">Vamos conversar agora.</span>
+            </h2>
+            <p class="mt-5 text-base text-blue-100/90 leading-relaxed">
+              Clique abaixo e fale diretamente com nossa equipe pelo WhatsApp. <strong class="font-semibold text-white">Sem burocracia e sem compromisso inicial.</strong>
+            </p>
 
-              <div class="pt-3">
-                <a
-                  href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20meus%20direitos."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-whatsapp-700 hover:to-whatsapp-600 text-white font-semibold text-base sm:text-lg shadow-whatsapp-glow hover:scale-[1.03] transition-all duration-200"
-                >
-                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
-                  </svg>
-                  <span>Nos chame no WhatsApp</span>
-                </a>
-              </div>
-
-              <!-- Contatos Rápidos -->
-              <div class="pt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[#A1A1AA]">
-                <a href="tel:+5551993795889" class="hover:text-gold-400 transition-colors">(51) 99379-5889</a>
-                <span class="text-gold-500/40">|</span>
-                <a href="mailto:joaopedro@aitaadvocacia.com.br" class="hover:text-gold-400 transition-colors">joaopedro@aitaadvocacia.com.br</a>
-                <span class="text-gold-500/40">|</span>
-                <span>Seg. a Sex., das 9h às 18h</span>
-              </div>
+            <div class="mt-9">
+              <a
+                href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20meus%20direitos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wa inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full text-base font-semibold shadow-wa-soft"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9z"/>
+                </svg>
+                <span>Nos chame no WhatsApp</span>
+              </a>
             </div>
+
+            <!-- Informações Rápidas -->
+            <p class="mt-9 text-xs sm:text-sm text-blue-100/80">
+              <a href="tel:+5551993795889" class="hover:text-white transition-colors font-medium">(51) 99379-5889</a>
+              <span class="mx-2 text-white/30">·</span>
+              <a href="mailto:joaopedro@aitaadvocacia.com.br" class="hover:text-white transition-colors font-medium">joaopedro@aitaadvocacia.com.br</a>
+              <span class="mx-2 text-white/30">·</span>
+              <span>Seg. a Sex., 9h às 18h</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="border-t border-white/10 bg-obsidian-950 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <!-- Identidade -->
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ LIMPO E CONFORME A OAB                                         -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline bg-silk py-14 px-4 sm:px-6 lg:px-8 text-ink-600">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-1.5">
-          <p class="font-serif text-lg font-semibold text-[#F5F5F5]">Aita Advocacia</p>
-          <p class="text-xs text-[#A1A1AA]">
+          <p class="font-serif text-2xl font-bold text-sapphire-900">
+            Aita <span class="text-royal-600">Advocacia</span> · <span class="italic font-medium text-ink-600 text-lg">14 anos de experiência</span>
+          </p>
+          <p class="text-xs text-ink-600">
             Aita Sociedade Individual de Advocacia · CNPJ 27.389.562/0001-25
           </p>
         </div>
 
-        <!-- Redes Sociais & Advocacia de Apoio -->
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#A1A1AA]">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Instagram</a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Facebook</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn</a>
-          <span class="hidden sm:inline text-white/15">|</span>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-ink-600">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-royal-600 transition-colors">Instagram</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="hover:text-royal-600 transition-colors">Facebook</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-royal-600 transition-colors">LinkedIn</a>
+          <span class="hidden sm:inline text-hairline">|</span>
           <a
-            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20sou%20advogado(a)%20e%20gostaria%20de%20falar%20sobre%20Advocacia%20de%20Apoio."
+            href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20sou%20advogado(a)%20e%20gostaria%20de%20conversar%20sobre%20Advocacia%20de%20Apoio%20para%20colegas."
             target="_blank"
             rel="noopener noreferrer"
-            class="text-gold-400/85 hover:text-gold-300 transition-colors"
+            class="text-royal-600 hover:text-sapphire-900 transition-colors"
           >
             Advocacia de Apoio para colegas
           </a>
         </div>
       </div>
 
-      <!-- Aviso Legal OAB -->
-      <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#737373]">
+      <div class="pt-6 border-t border-hairline text-xs text-ink-400 leading-relaxed">
         <p>
-          Conteúdo meramente informativo, sem promessa de resultado, em conformidade com o Código de Ética e Disciplina da OAB.
+          © <span id="current-year">2026</span> Aita Advocacia. Conteúdo meramente informativo, sem promessa de resultado, em conformidade com o Código de Ética e Disciplina da OAB.
         </p>
-        <p class="shrink-0">© <span id="current-year">2026</span> Aita Advocacia. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- BOTÃO FLUTUANTE DISCRETO DE WHATSAPP                                  -->
+  <!-- BOTÃO FLUTUANTE DE WHATSAPP COM PULSO SUAVE E TOOLTIP                 -->
   <!-- ===================================================================== -->
-  <a
-    href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20atendimento."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Falar no WhatsApp"
-    class="whatsapp-float-pulse fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-whatsapp-500 to-whatsapp-600 text-white flex items-center justify-center shadow-whatsapp-glow hover:scale-110 transition-transform duration-200"
-  >
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-  </a>
+  <div class="fixed bottom-6 right-6 z-50 group flex items-center gap-3">
+    <span class="hidden sm:inline-block px-4 py-2 rounded-full bg-sapphire-900 text-white shadow-lg text-xs font-semibold opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
+      Fale com um advogado
+    </span>
+    <a
+      href="https://wa.me/5551993795889?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Aita%20Advocacia%20e%20gostaria%20de%20falar%20com%20um%20advogado."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Fale com um advogado pelo WhatsApp"
+      class="btn-wa wa-pulse w-14 h-14 rounded-full flex items-center justify-center shadow-wa-soft"
+    >
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42zM12.06 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.52-5.27c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+    </a>
+  </div>
 
   <!-- ===================================================================== -->
-  <!-- SCRIPTS DE INTERATIVIDADE                                             -->
+  <!-- SCRIPTS DE INTERATIVIDADE FLUIDA                                      -->
   <!-- ===================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1101,79 +1391,72 @@
           yearEl.textContent = new Date().getFullYear();
         }
 
-        // 2. Glassmorphism dinâmico no menu fixo ao rolar
-        const navbar = document.getElementById('navbar');
-        const handleScroll = () => {
-          if (!navbar) return;
-          if (window.scrollY > 24) {
-            navbar.classList.add('glass-dark', 'border-gold-500/15', 'shadow-lg');
-            navbar.classList.remove('border-transparent');
-          } else {
-            navbar.classList.remove('glass-dark', 'border-gold-500/15', 'shadow-lg');
-            navbar.classList.add('border-transparent');
+        // 2. Barra de progresso de leitura + adaptação da cápsula do menu
+        const progressBar = document.getElementById('reading-progress');
+        const navPill = document.getElementById('nav-pill');
+
+        const onScroll = () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+          if (progressBar) {
+            progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+          }
+
+          if (navPill) {
+            navPill.classList.toggle('is-scrolled', scrollTop > 28);
           }
         };
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
 
-        // 3. Menu Mobile
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 3. Menu Mobile (Drawer)
         const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconHamburger = document.getElementById('icon-hamburger');
-        const iconClose = document.getElementById('icon-close');
+        const closeBtn = document.getElementById('mobile-close-btn');
+        const drawer = document.getElementById('mobile-drawer');
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
-        const toggleMenu = (forceClose = false) => {
-          if (!mobileMenu || !menuBtn) return;
-          const isHidden = mobileMenu.classList.contains('hidden');
-          const shouldOpen = forceClose ? false : isHidden;
-
-          mobileMenu.classList.toggle('hidden', !shouldOpen);
-          iconHamburger.classList.toggle('hidden', shouldOpen);
-          iconClose.classList.toggle('hidden', !shouldOpen);
-          menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+        const setDrawerState = (open) => {
+          if (!drawer || !menuBtn) return;
+          drawer.classList.toggle('is-open', open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
         };
 
-        if (menuBtn) {
-          menuBtn.addEventListener('click', () => toggleMenu(false));
+        if (menuBtn) menuBtn.addEventListener('click', () => setDrawerState(true));
+        if (closeBtn) closeBtn.addEventListener('click', () => setDrawerState(false));
+        if (drawer) {
+          drawer.addEventListener('click', (e) => {
+            if (e.target === drawer) setDrawerState(false);
+          });
         }
-
         mobileLinks.forEach((link) => {
-          link.addEventListener('click', () => toggleMenu(true));
+          link.addEventListener('click', () => setDrawerState(false));
         });
 
-        // 4. Acordeão FAQ interativo
+        // 4. Acordeão FAQ fluido via CSS Grid
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach((item) => {
           const trigger = item.querySelector('.faq-trigger');
-          const icon = item.querySelector('.faq-icon');
-          if (!trigger || !icon) return;
+          if (!trigger) return;
 
           trigger.addEventListener('click', () => {
             const isOpen = item.getAttribute('data-open') === 'true';
 
             faqItems.forEach((other) => {
               other.setAttribute('data-open', 'false');
-              other.classList.remove('border-gold-500/40');
-              const otherIcon = other.querySelector('.faq-icon');
-              if (otherIcon) otherIcon.textContent = '+';
             });
 
             if (!isOpen) {
               item.setAttribute('data-open', 'true');
-              item.classList.add('border-gold-500/40');
-              icon.textContent = '−';
             }
           });
         });
 
-        const firstFaq = document.querySelector('.faq-item[data-open="true"]');
-        if (firstFaq) {
-          firstFaq.classList.add('border-gold-500/40');
-        }
-
-        // 5. Scroll Reveal suave
-        const revealElements = document.querySelectorAll('.reveal');
+        // 5. Scroll Reveal orgânico (opacity + translateY + blur)
+        const revealEls = document.querySelectorAll('.reveal');
         if ('IntersectionObserver' in window) {
           const observer = new IntersectionObserver(
             (entries, obs) => {
@@ -1184,15 +1467,15 @@
                 }
               });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+            { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
           );
 
-          revealElements.forEach((el) => observer.observe(el));
+          revealEls.forEach((el) => observer.observe(el));
         } else {
-          revealElements.forEach((el) => el.classList.add('is-visible'));
+          revealEls.forEach((el) => el.classList.add('is-visible'));
         }
-      } catch (err) {
-        console.error('Erro ao inicializar scripts da página:', err);
+      } catch (error) {
+        console.error('Erro na inicialização da página:', error);
       }
     });
   </script>
